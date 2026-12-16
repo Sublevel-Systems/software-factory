@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.software-factory-lock.json
+CLAUDE.local.md
+.claude/settings.local.json
+.cursor/settings.local.json

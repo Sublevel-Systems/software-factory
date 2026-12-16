@@ -1,0 +1,12 @@
+{
+  "name": "software-factory",
+  "version": "0.0.0",
+  "description": "Course-used agent skills for a software factory, for Cursor, Grok, and Claude Code.",
+  "author": {
+    "name": "Sublevel Systems"
+  },
+  "homepage": "https://github.com/Sublevel-Systems/software-factory",
+  "repository": "https://github.com/Sublevel-Systems/software-factory",
+  "license": "MIT",
+  "keywords": ["software-factory", "skills"]
+}
