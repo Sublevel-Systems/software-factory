@@ -4,8 +4,6 @@ Pinned agent **skills** (and, later, reusable **workflows**) for app repos in `G
 
 This repo is the factory. App repos keep their own `AGENTS.md`, glossary, ADRs, specs, **rules**, lint config, and hooks. The factory never holds secrets.
 
-Agents continuing this work: read [docs/change-week-1.md](docs/change-week-1.md) before Plan B or any move of skills, rules, or workflows.
-
 ## Layout
 
 | Path | Role |
