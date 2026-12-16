@@ -4,8 +4,10 @@ How an app repo consumes this factory. The factory is `Sublevel-Systems/software
 
 ## Two ways to consume the factory
 
-1. **Plugins** — skills, rules, and (later) hooks. This is the week 1 path.
+1. **Plugins** — skills, and (later) hooks. This is the week 1 path.
 2. **Reusable GitHub Actions workflows** — later weeks. Not shipped yet.
+
+Rules stay in the app repo (Cursor `.cursor/rules/`, and Claude Code `.claude/rules/` or `AGENTS.md` if the app uses them). The factory does not package or generate rules.
 
 Do not mix a plugin pin and a fallback copy of the same skills for a tool that already loaded the plugin.
 
@@ -54,7 +56,7 @@ Example shape to try (adjust if the editor writes a different schema):
 
 The repo's marketplace file is `.cursor-plugin/marketplace.json` (marketplace name `sublevel-systems`, plugin name `software-factory`). Importing a GitHub repo as a marketplace needs that file.
 
-Rules load from the plugin's generated `rules/*.mdc`. Skills load from `skills/<name>/SKILL.md`.
+Skills load from `skills/<name>/SKILL.md`. App rules stay in the app's `.cursor/rules/`.
 
 Grok Build's terminal UI reads `./.grok/skills/` and enabled plugins' `skills/`. It does not read `.mdc` rules in `.cursor/rules`.
 
@@ -95,7 +97,7 @@ claude plugin details software-factory
 
 Plugin skills are invoked as `/software-factory:<skill>`.
 
-Claude Code plugins do not package rules. Factory rules reach Claude Code as generated `adapters/claude/rules/*.md`. Copy those into the app's `.claude/rules/` (or symlink them) so a local session loads them. Rules without `paths` apply every session; path-scoped rules would set `paths`.
+Claude Code plugins do not package rules. Keep any Claude rules in the app (`.claude/rules/` or `AGENTS.md`). The factory does not generate or copy them.
 
 Claude Code reads `AGENTS.md` when the repo has no `CLAUDE.md`, or through an `@AGENTS.md` import. The factory does not ship `AGENTS.md`; the app keeps its own.
 
@@ -112,9 +114,7 @@ python adapters/sync-skills --dest /path/to/app --tool all
 
 `--tool cursor` writes `.agents/skills/`. `--tool claude` writes `.claude/skills/`. `--tool grok` writes `.grok/skills/`. The script records the pin in the app's `.software-factory-lock.json`.
 
-Committed copies in the app repo are acceptable for this fallback. Hosted Claude Code cloud sessions do not add marketplaces from `.claude/settings.json`; they do load `.claude/skills/` and `.claude/rules/` in the clone. Hosted Grok Build cloud agents load account/team plugins, not a repo marketplace. Expect cloud to need this fallback.
-
-Claude rules are not copied by `sync-skills`. For cloud Claude Code, also copy `adapters/claude/rules/*.md` into the app's `.claude/rules/`.
+Committed copies of skills in the app repo are acceptable for this fallback. Hosted Claude Code cloud sessions do not add marketplaces from `.claude/settings.json`; they do load `.claude/skills/` and `.claude/rules/` already in the clone. Hosted Grok Build cloud agents load account/team plugins, not a repo marketplace. Expect cloud to need this fallback for skills. App rules in the clone still load without the factory.
 
 ## Upgrade and rollback
 
@@ -129,7 +129,7 @@ Claude rules are not copied by `sync-skills`. For cloud Claude Code, also copy `
 The app, not the factory, owns:
 
 - `AGENTS.md`, `GLOSSARY.md`, ADRs, specs, tickets
-- App-specific rules (for example SEO or product-specific database grants)
+- All rules, including generic ones (`documentation`, `eslint-never-disable`, `no-backwards-compatibility`) and app-specific ones (SEO, product database grants)
 - Lint/typecheck config and `.husky/pre-commit`
 - Repo and org secrets
 

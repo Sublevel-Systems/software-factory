@@ -1,6 +1,0 @@
-
-## Documentation
-
-- **Terms**: Use the names in **`GLOSSARY.md`** (root). Add a term there when you introduce a concept unique to this project, and update its definition when it changes.
-- **Decisions**: Record a hard-to-reverse, non-obvious decision as a numbered ADR in **`docs/adr/`** (`NNNN-slug.md`, 1–3 sentences, next number after the highest existing one). Do not record easy-to-reverse choices or what the code already shows.
-- **Same change**: If a change makes an existing ADR false, write a new ADR and delete the old one in the same change.

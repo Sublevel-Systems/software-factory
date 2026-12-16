@@ -37,11 +37,7 @@ Change: **none**. Each `skills/<name>/` is a copy of the upstream skill folder, 
 
 ## Rules
 
-Source repo: [Ghostcoded-2025/base-template](https://github.com/Ghostcoded-2025/base-template)
-Source paths: `.cursor/rules/documentation.mdc`, `.cursor/rules/eslint-never-disable.mdc`, `.cursor/rules/no-backwards-compatibility.mdc`
-Change: **header only** in `rules/src/` (`scope: always` plus `description`). Generated `rules/*.mdc` matches the base-template `.mdc` bytes. Generated `adapters/claude/rules/*.md` is the body (always-on; no `paths`).
-
-App-specific base-template rules (`seo-ssg.mdc`, `supabase-data-api-grants.mdc`) are not copied.
+Not copied. They stay in [Ghostcoded-2025/base-template](https://github.com/Ghostcoded-2025/base-template) under `.cursor/rules/` (`documentation.mdc`, `eslint-never-disable.mdc`, `no-backwards-compatibility.mdc`, plus app-specific files).
 
 ## pstack
 

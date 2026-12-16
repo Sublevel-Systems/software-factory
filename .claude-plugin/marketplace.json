@@ -9,7 +9,7 @@
       "name": "software-factory",
       "source": "./",
       "version": "0.0.0",
-      "description": "Course-used agent skills and generic rules for a software factory."
+      "description": "Course-used agent skills for a software factory."
     }
   ]
 }

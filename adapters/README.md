@@ -1,17 +1,13 @@
 # Adapters
 
-One source of truth: `skills/` and `rules/src/`.
+One source of truth: `skills/`.
 
 | Output | Tool | Command |
 |---|---|---|
-| `rules/*.mdc` | Cursor / Grok Build plugin | `python scripts/build-adapters` |
-| `adapters/claude/rules/*.md` | Claude Code project rules | same command |
 | app `.agents/skills/`, `.claude/skills/`, `.grok/skills/` | Fallback only | `python adapters/sync-skills --dest <app> --tool …` |
 
-`python scripts/check-adapters` rebuilds into a temp directory and fails if committed output differs. CI for that check is week 5.
+Use the fallback when a tool cannot load the plugin (hosted cloud agents, or a failed project install).
 
-Claude Code plugins do not package rules. Copy or symlink `adapters/claude/rules/*.md` into the app's `.claude/rules/`.
-
-Grok's terminal UI does not read `.mdc` plugin rules. Skills still load from an enabled plugin or from `.grok/skills/` after the fallback.
+This factory does not ship rules. App repos keep `.cursor/rules/` (and Claude Code `.claude/rules/` if they use them).
 
 See [docs/install-contract.md](../docs/install-contract.md).

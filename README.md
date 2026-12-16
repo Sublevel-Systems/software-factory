@@ -1,23 +1,20 @@
 # software-factory
 
-Pinned agent skills and generic rules for app repos in `Ghostcoded-2025`, packaged so **Cursor / Grok Build** and **Claude Code** install from the same source.
+Pinned agent **skills** (and, later, reusable **workflows**) for app repos in `Ghostcoded-2025`, packaged so **Cursor / Grok Build** and **Claude Code** install from the same source.
 
-This repo is the factory. App repos keep their own `AGENTS.md`, glossary, ADRs, specs, app-specific rules, lint config, and hooks. The factory never holds secrets.
+This repo is the factory. App repos keep their own `AGENTS.md`, glossary, ADRs, specs, **rules**, lint config, and hooks. The factory never holds secrets.
 
 ## Layout
 
 | Path | Role |
 |---|---|
 | `skills/<name>/` | Source of truth for skills (Agent Skills format) |
-| `rules/src/` | Source of truth for rules |
-| `rules/*.mdc` | Generated Cursor / Grok Build plugin rules |
-| `adapters/claude/rules/` | Generated Claude Code rules |
 | `.cursor-plugin/` | Cursor / Grok Build plugin and marketplace manifests |
 | `.claude-plugin/` | Claude Code plugin and marketplace manifests |
 | `adapters/sync-skills` | Fallback: copy pinned skills into an app repo |
 | `docs/install-contract.md` | Install, pin, upgrade, no-secrets, cross-org notes |
 
-Empty folders (`gates/`, `policy/`, `templates/`, `.github/workflows/`) are placeholders. Gates, workflows, lane policy, and safety hooks are later weeks.
+Empty folders (`gates/`, `policy/`, `templates/`, `.github/workflows/`) are placeholders. Gates, reusable workflows, lane policy, and safety hooks are later weeks. App rules stay in the app (for example `Ghostcoded-2025/base-template`).
 
 ## Install
 
@@ -34,9 +31,9 @@ Course-used skills from [mattpocock/skills](https://github.com/mattpocock/skills
 
 pstack is referenced, never copied. Install pstack from its own marketplace.
 
-## Rules (3)
+## Rules
 
-`documentation`, `eslint-never-disable`, `no-backwards-compatibility`. Edit `rules/src/`, then `python scripts/build-adapters`. `python scripts/check-adapters` fails if generated files drift.
+Not shipped here. Keep Cursor `.mdc` rules (and any Claude Code `.claude/rules/`) in the app repo.
 
 ## License
 
