@@ -31,7 +31,6 @@ Show the installed version:
 - Claude Code: `claude plugin list` and `claude plugin details software-factory`.
 - Fallback: `cat .software-factory-lock.json`.
 
-Until `v0.0.0` is tagged, pin the `week-1-scaffold` branch or a commit SHA for install tests only.
 
 ## Cursor / Grok Build (Agents Window)
 

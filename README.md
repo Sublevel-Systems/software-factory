@@ -18,7 +18,7 @@ Empty folders (`gates/`, `policy/`, `templates/`, `.github/workflows/`) are plac
 
 ## Install
 
-Pin an app to a factory tag (start with `v0.0.0` once that tag exists). Full steps: [docs/install-contract.md](docs/install-contract.md).
+Pin an app to a factory tag (current: `v0.0.0`). Full steps: [docs/install-contract.md](docs/install-contract.md).
 
 - **Cursor / Grok Build (Agents Window):** project plugin entry in `.cursor/settings.json`.
 - **Claude Code:** `extraKnownMarketplaces` plus `enabledPlugins` in `.claude/settings.json`, then `claude plugin install software-factory@sublevel-systems --scope project` on each clone.
