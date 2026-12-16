@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Copy pinned factory skills into an app repo when plugin install cannot load them.
+
+Use this only as a fallback (cloud agents, a tool that cannot consume the plugin).
+Committed copies in the app repo are the documented cloud fallback.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS = ROOT / "skills"
+PLUGIN = ROOT / ".cursor-plugin" / "plugin.json"
+
+TOOLS = {
+    "cursor": Path(".agents") / "skills",
+    "claude": Path(".claude") / "skills",
+    "grok": Path(".grok") / "skills",
+}
+
+
+def plugin_version() -> str:
+    data = json.loads(PLUGIN.read_text(encoding="utf-8"))
+    return str(data.get("version", "unknown"))
+
+
+def copy_skills(dest_skills: Path) -> None:
+    dest_skills.mkdir(parents=True, exist_ok=True)
+    for src in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
+        target = dest_skills / src.name
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.copytree(src, target)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dest", required=True, type=Path, help="App repo root")
+    parser.add_argument(
+        "--tool",
+        choices=["cursor", "claude", "grok", "all"],
+        default="all",
+        help="Which project skill folder to fill",
+    )
+    parser.add_argument("--version", help="Version to record (default: plugin.json)")
+    args = parser.parse_args()
+    dest = args.dest.resolve()
+    if not dest.is_dir():
+        raise SystemExit(f"dest is not a directory: {dest}")
+    version = args.version or plugin_version()
+    tools = list(TOOLS) if args.tool == "all" else [args.tool]
+    copied = []
+    for tool in tools:
+        path = dest / TOOLS[tool]
+        copy_skills(path)
+        copied.append(str(TOOLS[tool]).replace("\\", "/"))
+    lock = {
+        "factory": "Sublevel-Systems/software-factory",
+        "version": version,
+        "tools": tools,
+        "copied": copied,
+        "syncedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    lock_path = dest / ".software-factory-lock.json"
+    lock_path.write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+    print(f"synced skills {version} -> {', '.join(copied)}")
+    print(f"wrote {lock_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

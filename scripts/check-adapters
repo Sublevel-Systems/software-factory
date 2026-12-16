@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Fail if committed generated adapters differ from a fresh build."""
+
+from __future__ import annotations
+
+import filecmp
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BUILD = ROOT / "scripts" / "build-adapters"
+
+
+def dir_files(path: Path, pattern: str) -> list[str]:
+    return sorted(p.name for p in path.glob(pattern))
+
+
+def main() -> int:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_path = Path(tmp)
+        cursor_out = tmp_path / "rules"
+        claude_out = tmp_path / "claude"
+        cursor_out.mkdir()
+        claude_out.mkdir()
+        subprocess.run(
+            [sys.executable, str(BUILD), str(cursor_out), str(claude_out)],
+            check=True,
+        )
+        committed_cursor = ROOT / "rules"
+        committed_claude = ROOT / "adapters" / "claude" / "rules"
+        cursor_names = dir_files(committed_cursor, "*.mdc")
+        claude_names = dir_files(committed_claude, "*.md")
+        expected_cursor = dir_files(cursor_out, "*.mdc")
+        expected_claude = dir_files(claude_out, "*.md")
+        errors: list[str] = []
+        if cursor_names != expected_cursor:
+            errors.append(f"cursor rule names: {cursor_names} != {expected_cursor}")
+        if claude_names != expected_claude:
+            errors.append(f"claude rule names: {claude_names} != {expected_claude}")
+        for name in expected_cursor:
+            left = committed_cursor / name
+            right = cursor_out / name
+            if not left.exists() or not filecmp.cmp(left, right, shallow=False):
+                errors.append(f"drift: rules/{name}")
+        for name in expected_claude:
+            left = committed_claude / name
+            right = claude_out / name
+            if not left.exists() or not filecmp.cmp(left, right, shallow=False):
+                errors.append(f"drift: adapters/claude/rules/{name}")
+        if errors:
+            print("check-adapters failed:")
+            for item in errors:
+                print(f"  {item}")
+            return 1
+    print("check-adapters ok")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
